@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>山体专属 | 体育用品免费领</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .step { display: none; }
+        .step.active { display: block; }
+        .loading { animation: spin 1s linear infinite; }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .pulse { animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- 步骤1：活动首页 -->
+    <div id="step1" class="step active">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-8 px-4 text-center">
+            <h1 class="text-2xl font-bold mb-2">山东体育学院专属福利</h1>
+            <p class="text-blue-100">暑期三下乡特别活动 · 体育用品免费送</p>
+        </div>
+        
+        <div class="max-w-md mx-auto p-4">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <div class="text-center mb-6">
+                    <div class="w-32 h-32 mx-auto bg-gray-200 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-gray-500">奖品展示</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800">免费领取专业运动套装</h2>
+                    <p class="text-gray-600 mt-2">限量1000份，先到先得</p>
+                </div>
+                
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center text-gray-700">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        正品李宁运动T恤1件
+                    </div>
+                    <div class="flex items-center text-gray-700">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        专业跳绳1根
+                    </div>
+                    <div class="flex items-center text-gray-700">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        运动护腕1副
+                    </div>
+                    <div class="flex items-center text-gray-700">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        全国包邮到家
+                    </div>
+                </div>
+                
+                <div class="text-center mb-4">
+                    <p class="text-red-500 font-bold pulse">剩余名额：127份</p>
+                    <p class="text-gray-500 text-sm">活动截止：2026年7月31日</p>
+                </div>
+                
+                <button onclick="nextStep(2)" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                    立即免费领取
+                </button>
+            </div>
+            
+            <div class="text-center text-gray-500 text-xs">
+                <p>本活动由山东体育学院学生会联合赞助</p>
+                <p>最终解释权归主办方所有</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 步骤2：填写收货信息 -->
+    <div id="step2" class="step">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-6 px-4 text-center">
+            <h1 class="text-xl font-bold">填写收货信息</h1>
+            <p class="text-blue-100 text-sm">请准确填写，以便我们尽快发货</p>
+        </div>
+        
+        <div class="max-w-md mx-auto p-4">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <form id="infoForm" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">姓名</label>
+                        <input type="text" id="name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="请输入您的真实姓名" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">手机号码</label>
+                        <input type="tel" id="phone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="请输入您的手机号码" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">收货地址</label>
+                        <textarea id="address" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="请输入详细收货地址" required></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">学号（山体学生必填）</label>
+                        <input type="text" id="studentId" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="请输入您的学号">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                        提交信息，下一步
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 步骤3：支付运费（诈骗关键环节） -->
+    <div id="step3" class="step">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-6 px-4 text-center">
+            <h1 class="text-xl font-bold">确认订单</h1>
+            <p class="text-blue-100 text-sm">商品免费，仅需支付9.9元运费</p>
+        </div>
+        
+        <div class="max-w-md mx-auto p-4">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">订单详情</h2>
+                <div class="border-b border-gray-200 pb-4 mb-4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">专业运动套装</span>
+                        <span class="text-gray-800 font-bold">¥0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">运费</span>
+                        <span class="text-gray-800 font-bold">¥9.90</span>
+                    </div>
+                </div>
+                <div class="flex justify-between text-lg font-bold mb-6">
+                    <span>合计</span>
+                    <span class="text-red-500">¥9.90</span>
+                </div>
+                
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold text-gray-700 mb-3">选择支付方式</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment" value="wechat" checked class="mr-3">
+                            <span>微信支付</span>
+                        </label>
+                        <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="payment" value="alipay" class="mr-3">
+                            <span>支付宝支付</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="text-center mb-4">
+                    <p class="text-red-500 font-bold pulse">订单将在15分钟后自动取消</p>
+                    <p id="countdown" class="text-gray-500 text-sm">剩余时间：14:59</p>
+                </div>
+                
+                <button onclick="nextStep(4)" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                    立即支付 ¥9.90
+                </button>
+            </div>
+            
+            <div class="text-center text-gray-500 text-xs">
+                <p>支付安全由微信支付/支付宝担保</p>
+                <p>7天无理由退换货</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 步骤4：反诈揭秘（反转环节） -->
+    <div id="step4" class="step">
+        <div class="bg-gradient-to-r from-red-600 to-red-800 text-white py-8 px-4 text-center">
+            <h1 class="text-2xl font-bold mb-2">⚠️ 恭喜你，差点被骗了！</h1>
+            <p class="text-red-100">这是一次反诈模拟体验</p>
+        </div>
+        
+        <div class="max-w-md mx-auto p-4">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">你刚才经历的是典型的"免费领"诈骗</h2>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                        <h3 class="font-bold text-yellow-800 mb-2">诈骗套路拆解</h3>
+                        <ol class="list-decimal list-inside text-yellow-700 space-y-1">
+                            <li>以"免费领"为诱饵，吸引你点击链接</li>
+                            <li>诱导你填写姓名、电话、地址等个人信息</li>
+                            <li>以"运费""手续费"为由要求你小额转账</li>
+                            <li>收款后拉黑失联，你既收不到奖品，还泄露了个人信息</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="bg-blue-50 border-l-4 border-blue-400 p-4">
+                        <h3 class="font-bold text-blue-800 mb-2">防范要点</h3>
+                        <ul class="list-disc list-inside text-blue-700 space-y-1">
+                            <li>天上不会掉馅饼，免费领东西大多是骗局</li>
+                            <li>不要随意填写个人信息，尤其是身份证、银行卡号</li>
+                            <li>凡是要求先转账的"免费活动"，一律拒绝</li>
+                            <li>遇到可疑情况，及时拨打110或96110反诈专线</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-gray-700 mb-4">请将这个反诈体验分享给你的家人和朋友</p>
+                    <button onclick="location.reload()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                        重新体验一次
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center text-gray-500 text-xs">
+                <p>本活动由山东体育学院"跃动乡野"实践团制作</p>
+                <p>旨在提高全民反诈意识，守护财产安全</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        
+        function nextStep(step) {
+            if (step === 3) {
+                // 验证表单
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const address = document.getElementById('address').value;
+                
+                if (!name || !phone || !address) {
+                    alert('请填写完整信息');
+                    return;
+                }
+            }
+            
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${step}`).classList.add('active');
+            currentStep = step;
+            
+            if (step === 3) {
+                startCountdown();
+            }
+        }
+        
+        function startCountdown() {
+            let minutes = 14;
+            let seconds = 59;
+            const countdownEl = document.getElementById('countdown');
+            
+            const timer = setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    minutes--;
+                    seconds = 59;
+                }
+                
+                if (minutes < 0) {
+                    clearInterval(timer);
+                    countdownEl.textContent = '订单已取消';
+                    return;
+                }
+                
+                countdownEl.textContent = `剩余时间：${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+        
+        // 表单提交
+        document.getElementById('infoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            nextStep(3);
+        });
+    </script>
+</body>
+</html>
